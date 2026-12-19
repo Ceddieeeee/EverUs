@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ever Us ♡</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <section id="loginScreen" class="screen active">
+        <div class="login-card">
+            <span class="eyebrow">A little place made for us</span>
+            <h1>Welcome, Wifeyyy ♡</h1>
+            <p class="subtitle">Let's see how well you remember our little story.</p>
+
+            <div class="quiz-progress">
+                <div class="progress-track">
+                    <div id="quizProgress" class="progress-fill"></div>
+                </div>
+                <span id="questionNumber">Question 1 of 10</span>
+            </div>
+
+            <h2 id="questionText"></h2>
+
+            <input
+                type="text"
+                id="answerInput"
+                placeholder="Your answer..."
+                autocomplete="off"
+            >
+
+            <p id="answerFeedback" class="feedback"></p>
+
+            <button id="submitAnswer" class="primary-button">
+                Submit answer
+            </button>
+        </div>
+    </section>
+
+
+    <!-- SUCCESS SCREEN -->
+    <section id="successScreen" class="screen">
+        <div class="center-card">
+            <div class="big-heart">♡</div>
+            <span class="eyebrow">That's my girl!</span>
+            <h1>You remembered everything.</h1>
+            <p>Come on, Wifeyyy. I have something waiting for you.</p>
+            <button id="continueToWelcome" class="primary-button">
+                Continue
+            </button>
+        </div>
+    </section>
+
+
+    <!-- WELCOME VOICE MESSAGE -->
+    <section id="welcomeScreen" class="screen">
+        <div class="center-card">
+            <div class="record-icon">♫</div>
+            <span class="eyebrow">Before we begin</span>
+            <h1>A little message for you</h1>
+            <p>I'd like you to hear something first.</p>
+
+            <audio id="welcomeAudio" preload="metadata">
+                <source src="audio/welcome-message.mp3" type="audio/mpeg">
+            </audio>
+
+            <p id="welcomeStatus" class="audio-status">
+                Your message is waiting...
+            </p>
+
+            <button id="continueToDashboard" class="primary-button" disabled>
+                Continue to our world
+            </button>
+        </div>
+    </section>
+
+
+    <!-- MAIN DASHBOARD -->
+    <section id="dashboardScreen" class="screen dashboard-screen">
+
+        <header class="dashboard-header">
+            <div>
+                <span class="eyebrow">Our little corner of the universe</span>
+                <h1>Ever Us <span>♡</span></h1>
+            </div>
+            <div class="header-heart">♡</div>
+        </header>
+
+        <section class="dashboard-hero">
+            <p class="hero-small">Every day, every moment,</p>
+            <h2>I'm still choosing you.</h2>
+            <p class="hero-description">
+                A little world filled with the things I want to share with you.
+            </p>
+
+            <div class="day-counter">
+                <span id="daysTogether">0</span>
+                <small>days since our story began</small>
+            </div>
+        </section>
+
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="eyebrow">Made with love</span>
+                <h2>Explore our world</h2>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+
+            <button class="feature-card poetry-feature" data-feature="poetry">
+                <span class="feature-icon">✎</span>
+                <span class="feature-title">Poetry Corner</span>
+                <span class="feature-description">Little pieces of my heart, written for you.</span>
+                <span class="feature-arrow">↗</span>
+            </button>
+
+            <button class="feature-card songs-feature" data-feature="songs">
+                <span class="feature-icon">♫</span>
+                <span class="feature-title">My Voice, My Song</span>
+                <span class="feature-description">Songs I wanted you to hear in my voice.</span>
+                <span class="feature-arrow">↗</span>
+            </button>
+
+            <button class="feature-card voice-feature" data-feature="voice">
+                <span class="feature-icon">♡</span>
+                <span class="feature-title">Whenever You Miss Me</span>
+                <span class="feature-description">A little piece of me, whenever you need it.</span>
+                <span class="feature-arrow">↗</span>
+            </button>
+
+            <button class="feature-card photo-feature" data-feature="photobooth">
+                <span class="feature-icon">▧</span>
+                <span class="feature-title">Our Photobooth</span>
+                <span class="feature-description">A collection of moments worth keeping.</span>
+                <span class="feature-arrow">↗</span>
+            </button>
+
+            <button class="feature-card journal-feature" data-feature="journal">
+                <span class="feature-icon">♡</span>
+                <span class="feature-title">Our Journal</span>
+                <span class="feature-description">Little memories and things to remember.</span>
+                <span class="feature-arrow">↗</span>
+            </button>
+
+        </div>
+
+        <!-- A LITTLE SOMETHING: a quiet, personal surprise -->
+        <div class="little-something-wrapper">
+            <span class="little-something-whisper">a tiny secret, just for you</span>
+            <button id="littleSomethingButton" class="little-something-link" type="button" aria-controls="littleSomethingMessage" aria-expanded="false">
+                <span class="little-something-sparkle" aria-hidden="true">✧</span>
+                psst... a little something for you
+                <span class="little-something-heart" aria-hidden="true">♡</span>
+            </button>
+        </div>
+
+        <section id="littleSomethingMessage" class="little-message hidden" aria-labelledby="littleSomethingTitle">
+            <button id="closeLittleMessage" class="little-close-button" type="button" aria-label="Close little something">×</button>
+
+            <div class="little-message-topline">
+                <span class="little-message-mark" aria-hidden="true">♡</span>
+                <span>JUST BETWEEN US</span>
+                <span class="little-message-mark" aria-hidden="true">♡</span>
+            </div>
+
+            <div class="little-message-heading">
+                <span class="little-message-kicker">I saved a little moment for you</span>
+                <h2 id="littleSomethingTitle">A little something...</h2>
+                <p class="little-message-intro">No rush, love. Settle in, press play, and let me talk to you for a while. ♡</p>
+            </div>
+
+            <div class="little-message-layout">
+                <div class="little-audio-player">
+                    <div class="little-audio-art" aria-hidden="true">
+                        <span>♫</span>
+                        <i></i><i></i><i></i>
+                    </div>
+                    <div class="little-audio-copy">
+                        <span class="little-audio-label">A VOICE NOTE FOR YOU</span>
+                        <strong>From me, to you</strong>
+                        <span class="little-audio-duration">A little 7-minute moment together</span>
+                    </div>
+                    <audio id="littleSomethingAudio" controls preload="metadata">
+                        <source src="audio/little-something/little-something-message.mp3" type="audio/mpeg">
+                        Your browser does not support audio playback.
+                    </audio>
+                    <p id="littleSomethingStatus" class="little-audio-status" aria-live="polite">Your message is waiting. ♡</p>
+                    <div class="little-player-footnote"><span>♡</span> You can pause, replay, or listen again anytime.</div>
+                </div>
+
+                <div class="little-transcript">
+                    <div class="little-transcript-heading">
+                        <span class="little-transcript-icon" aria-hidden="true">✎</span>
+                        <div>
+                            <span class="little-transcript-kicker">THE WORDS I WANT YOU TO KEEP</span>
+                            <h3>A letter in my voice</h3>
+                        </div>
+                    </div>
+                    <div id="littleSomethingTranscript" class="little-transcript-text">
+                        <!-- Replace this placeholder with the exact words spoken in your recording. -->
+                        <p>Making a website, writing a poem, singing, all in one. Do you like what I gave you? I hope so, I hope that you enjoyed it. I made it to impress you eh, nag papalakas ba, I made these things to make you happy. so, I think it's my turn now. It's December 20, 2026, five days early before Christmas. The reason why I sent you this early is because I can't take it anymore. I have one thing to ask, one favor to ask you. Hindi ko pa nagawang masabi sayo toh in this way. Baby, please help me, I don't know what's happening in me anymore. I'm getting tired, I'm getting sick of feeling this way. It hurts, it hurts so much, this heavy feeling I kept on carrying is becoming much and much more heavier. My heart aches. It's getting harder and harder to breathe. I can't stop crying it all out. I feel like I'm being a burden to anyone. I can't carry this anymore, not alone. That is why I made this, to ask for help. I look pathetic as a man, but the only person I can run to is you, my partner. Please, help me. Earlier, when we were talking, everything seems fine. Like, I know I can have  whenever I'm talking with you. Kahit na hindi kita kasama, I feel like I'm at peace. Pero after that, nung nawala ka, I started feeling very very heavy again. and eventually, I reached this point, again. Fei, I almost tried to off myself again, I don't know what to do anymore. I'm recording this after that happened, because after that, I've decided, the only person who can help me is you, the only person who is there for me is you. You never gave up on me even though I already gave up on myself. So, please help me, if it's too much to ask, you can decline, I'd understand, you can laugh at me for being so pathetic, I'd understand. Pero this is the only thing I know I can do, Please baby, I'm begging you. I know after reading, or listening to this, you'll send a message to me. Just know that I'm always waiting for an answer. Just know also that, It can also be too late, if you took too long. If you finished this, just message me this, so I'll know, "What's wrong? Let me help you, tell me what I need to do." Demanding, but please, bear with me. Thank you, and I love you so much.</p>
+                    </div>
+                    <div class="little-transcript-signoff">always yours <span>♡</span></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            Made with all my love, just for you. ♡
+        </footer>
+    </section>
+
+
+    <!-- POETRY CORNER -->
+    <section id="poetryScreen" class="screen content-screen">
+
+        <header class="content-header">
+            <button class="back-button" id="backToDashboard">← Back to our world</button>
+            <span class="eyebrow">Words from my heart</span>
+            <h1>Poetry Corner</h1>
+            <p>Little pieces of my heart, written with you in mind.</p>
+        </header>
+
+        <div id="poetryLibrary">
+            <div class="poetry-search-wrapper">
+                <input
+                    type="search"
+                    id="poetrySearch"
+                    placeholder="Find a little piece of love..."
+                >
+            </div>
+
+            <div class="poetry-categories" id="poetryCategories">
+                <button class="category-button active" data-category="All">All</button>
+                <button class="category-button" data-category="Love">Love</button>
+                <button class="category-button" data-category="Appreciation">Appreciation</button>
+                <button class="category-button" data-category="Longing">Longing</button>
+                <button class="category-button" data-category="Promises">Promises</button>
+            </div>
+
+            <p class="poem-count" id="poemCount"></p>
+            <div class="poetry-grid" id="poetryGrid"></div>
+
+            <p id="noPoemsFound" class="empty-message hidden">
+                No poems found. Maybe another little piece is waiting somewhere.
+            </p>
+        </div>
+
+        <div id="poemReader" class="poem-reader hidden">
+            <button id="backToPoems" class="back-button">← Back to poems</button>
+
+            <div class="poem-paper">
+                <span id="readerCategory" class="eyebrow"></span>
+                <h2 id="readerTitle"></h2>
+                <p id="readerDate" class="poem-date"></p>
+                <div id="readerContent" class="reader-content"></div>
+            </div>
+
+            <div class="poem-navigation">
+                <button id="previousPoem" class="secondary-button">← Previous</button>
+                <button id="nextPoem" class="secondary-button">Next →</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MY VOICE, MY SONG -->
+    <section id="songsScreen" class="screen content-screen">
+
+        <header class="content-header">
+            <button class="back-button" data-go-dashboard>← Back to our world</button>
+            <span class="eyebrow">A little music from me to you</span>
+            <h1>My Voice, My Song ♫</h1>
+            <p>
+                Six songs, all sung by me, and each one has a little piece
+                of what I feel for you.
+            </p>
+        </header>
+
+        <div class="recording-intro">
+            <div class="recording-intro-icon">♫</div>
+            <div>
+                <h3>Press play, my love.</h3>
+                <p>I hope you enjoy listening as much as I enjoyed making these for you.</p>
+            </div>
+        </div>
+
+        <div id="songsGrid" class="recordings-grid"></div>
+    </section>
+
+
+    <!-- WHENEVER YOU MISS ME -->
+    <section id="voiceScreen" class="screen content-screen">
+
+        <header class="content-header">
+            <button class="back-button" data-go-dashboard>← Back to our world</button>
+            <span class="eyebrow">A little piece of me</span>
+            <h1>Whenever You Miss Me ♡</h1>
+            <p>
+                Whenever you need to hear my voice, I'm just one play
+                button away.
+            </p>
+        </header>
+
+        <div class="recording-intro voice-intro">
+            <div class="recording-intro-icon">♡</div>
+            <div>
+                <h3>For every kind of day.</h3>
+                <p>
+                    Whether you're happy, sad, tired, or simply missing me,
+                    I left you something to listen to.
+                </p>
+            </div>
+        </div>
+
+        <div id="voiceGrid" class="recordings-grid"></div>
+    </section>
+
+
+    <!-- PLACEHOLDER FEATURE SCREEN -->
+    <section id="placeholderScreen" class="screen content-screen">
+        <header class="content-header">
+            <button class="back-button" data-go-dashboard>← Back to our world</button>
+            <span class="eyebrow">Coming from my heart</span>
+            <h1 id="placeholderTitle">Our little memories</h1>
+            <p id="placeholderDescription">
+                This little corner is still being prepared.
+            </p>
+        </header>
+
+        <div class="placeholder-card">
+            <div class="big-heart">♡</div>
+            <h2>More memories are on their way.</h2>
+            <p>I'll fill this little space with more of us soon.</p>
+        </div>
+    </section>
+
+
+    <!-- ONE SHARED AUDIO PLAYER -->
+    <audio id="mainAudio" preload="metadata"></audio>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
